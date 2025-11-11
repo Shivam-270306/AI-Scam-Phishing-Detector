@@ -6,15 +6,15 @@ import markdown
 
 app = Flask(__name__)
 
-# ✅ Set API key correctly (no colon at the end)
-os.environ["GOOGLE_API_KEY"] = "AIzaSyAd7jo59wqrLsKTFJfZaVGS9PvaS-_IYgY"
+#  Set API key correctly 
+os.environ["GOOGLE_API_KEY"] = "your api key "
 genai.configure(api_key=os.environ["GOOGLE_API_KEY"])
 
-# ✅ Initialize Gemini model properly
+#  Initialize Gemini model properly
 model = genai.GenerativeModel("gemini-pro-latest")
 
 
-# ---------- Helper Functions ----------
+# Helper Functions
 
 def predict_fake_or_real_email_content(text):
     prompt = f"""
@@ -38,7 +38,7 @@ def url_detection(url):
     return response.text if response else "Error generating response."
 
 
-# ---------- Routes ----------
+# Routes
 
 @app.route("/")
 def index():
@@ -91,3 +91,4 @@ def url_predict():
 
 if __name__ == "__main__":
     app.run(debug=True)
+
